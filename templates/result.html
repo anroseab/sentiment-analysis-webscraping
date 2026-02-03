@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Analysis Result</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h1>{{ platform }} Analysis</h1>
+  <h2>⭐ Overall Product Score: {{ overall_score }}/5</h2>
+
+  <canvas id="aspectChart"></canvas>
+
+  <!-- NEW BUTTON -->
+  <div style="text-align:center; margin-top:30px;">
+    <a href="/reviews">
+      <button>View All Reviews 📝</button>
+    </a>
+  </div>
+</div>
+
+<script>
+  const aspectData = {{ aspect_counts | tojson }};
+</script>
+<script src="/static/charts.js"></script>
+
+</body>
+</html>

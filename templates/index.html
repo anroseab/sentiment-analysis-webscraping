@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Product Review Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .tab-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      margin: 0 5px;
+      border-radius: 5px;
+    }
+
+    .tab.active {
+      background: white;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .form-container {
+      display: none;
+    }
+
+    .form-container.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero">
+    <div class="glass">
+      <h1>Live Product Review Analyzer</h1>
+      <p>BERT-based Aspect Sentiment Analysis</p>
+
+      <div class="tab-container">
+        <div class="tab active" onclick="switchTab('single')">Single Analysis</div>
+        <div class="tab" onclick="switchTab('compare')">Compare Products</div>
+      </div>
+
+      <!-- Single Analysis Form -->
+      <div id="single-form" class="form-container active">
+        <form action="/analyze" method="post">
+          <input type="url" name="url" placeholder="Paste Trustpilot / Apple App Store URL" required>
+          <button type="submit" style="margin-top: 15px;">Analyze Review</button>
+        </form>
+      </div>
+
+      <!-- Compare Analysis Form -->
+      <div id="compare-form" class="form-container">
+        <form action="/analyze" method="post">
+          <input type="url" name="url1" placeholder="Product 1 URL" required style="margin-bottom: 10px;">
+          <input type="url" name="url2" placeholder="Product 2 URL" required>
+          <button type="submit" style="margin-top: 15px;">Compare Products</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function switchTab(mode) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.form-container').forEach(f => f.classList.remove('active'));
+
+      if (mode === 'single') {
+        document.querySelectorAll('.tab')[0].classList.add('active');
+        document.getElementById('single-form').classList.add('active');
+      } else {
+        document.querySelectorAll('.tab')[1].classList.add('active');
+        document.getElementById('compare-form').classList.add('active');
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reviews</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Customer Reviews</h1>
+
+  <a href="/">
+    <button style="margin-bottom:20px;">⬅ Back to Home</button>
+  </a>
+
+  {% for r in results %}
+    <div class="card {{ r.sentiment }}">
+      <b>
+        {{ r.aspect }} |
+        {{ r.sentiment }}
+      </b>
+      <p>{{ r.text }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+</body>
+</html>
